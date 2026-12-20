@@ -15,7 +15,7 @@
  *   - или localStorage.setItem('autolead_api_base', 'https://example.com')
  */
 window.AUTOLEAD_CONFIG = (() => {
-    const PRODUCTION_API_BASE = '';
+    const PRODUCTION_API_BASE = 'https://autolead-api-m35m.onrender.com';
 
     const params = new URLSearchParams(window.location.search);
     const override = params.get('api') || localStorage.getItem('autolead_api_base');
