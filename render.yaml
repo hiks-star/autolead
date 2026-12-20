@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: autolead-api
+    runtime: node
+    plan: free
+    rootDir: Backend
+    buildCommand: npm install
+    startCommand: node scripts/seed.js --if-empty && node src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DB_PATH
+        value: ./data/autolead.db
+      # Заполняется после определения адреса GitHub Pages (например, https://username.github.io)
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: API_KEY
+        generateValue: true

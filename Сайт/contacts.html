@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoLead - Контакты</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" aria-label="AutoLead — на главную">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#000"/><rect x="7" y="10" width="10" height="4" rx="2" fill="#000"/></svg>
+                <span>AutoLead</span>
+            </a>
+            <nav class="nav" id="nav-menu" aria-label="Основная навигация">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="about.html" class="nav-link">О нас</a>
+                <a href="contacts.html" class="nav-link">Контакты</a>
+            </nav>
+            <button class="burger-menu" id="burger-btn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <main>
+        <section class="contacts-page">
+            <h1>Наши контакты:</h1>
+
+            <div class="contact-block">
+                <h3>Адрес автосалона:</h3>
+                <p>г. Москва, ул. Автомобильная, д. 15</p>
+            </div>
+
+            <div class="contact-block">
+                <h3>Телефон:</h3>
+                <p>+7 (999) 123-45-67</p>
+                <p>Отдел продаж (ежедневно с 9:00 до 21:00)</p>
+            </div>
+
+            <div class="contact-block">
+                <h3>Email:</h3>
+                <p>info@autolead.ru</p>
+                <p>Для общих вопросов и предложений</p>
+            </div>
+
+            <div class="contact-block">
+                <h3>Мессенджеры:</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="WhatsApp"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></a>
+                    <a href="#" aria-label="Telegram"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram"></a>
+                </div>
+                <p>Напишите нам, если вам удобнее общаться в чате</p>
+            </div>
+        </section>
+
+        <!-- Форма обратной связи (POST /api/leads) -->
+        <section class="contacts-section" aria-labelledby="lead-title">
+            <h2 class="section-title" id="lead-title">Оставить заявку</h2>
+            <p class="form-note">Заполните форму — заявка сохранится на сервере, и наш менеджер свяжется с вами.</p>
+
+            <form class="lead-form" id="lead-form" data-form="page" novalidate>
+                <div class="form-group">
+                    <label for="lead-name">Ваше имя *</label>
+                    <input id="lead-name" name="name" type="text" autocomplete="name" placeholder="Иван Иванов" required minlength="2">
+                    <span class="error-msg" data-error-for="name"></span>
+                </div>
+                <div class="form-group">
+                    <label for="lead-phone">Телефон *</label>
+                    <input id="lead-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (999) 123-45-67" required>
+                    <span class="error-msg" data-error-for="phone"></span>
+                </div>
+                <div class="form-group">
+                    <label for="lead-car">Интересующий автомобиль</label>
+                    <select id="lead-car" name="car_id">
+                        <option value="">Загрузка автомобилей...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="lead-message">Сообщение</label>
+                    <textarea id="lead-message" name="message" rows="4" placeholder="Удобное время для звонка, вопросы по кредиту и т.д."></textarea>
+                </div>
+                <p class="form-error" role="alert" hidden></p>
+                <button type="submit" class="btn-submit">Отправить заявку</button>
+                <div class="form-success" role="status" hidden></div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <p>AutoLead</p>
+                <p>Все права защищены</p>
+            </div>
+            <div class="footer-right">
+                <p>Контакты</p>
+                <p>Телефон</p>
+                <p>Телефон поддержки</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
