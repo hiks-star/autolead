@@ -38,6 +38,6 @@ window.AUTOLEAD_CONFIG = (() => {
 
     return {
         API_BASE: apiBase.replace(/\/+$/, ''),
-        REQUEST_TIMEOUT: 10000,
+        REQUEST_TIMEOUT: 45000,
     };
 })();
